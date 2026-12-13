@@ -32,10 +32,19 @@
     <a href="https://larerigen.com/tata-feri/">Buka Undangan</a>
   </main>
   <script>
-    // Pengunjung manusia diarahkan ke undangan asli setelah halaman preview sempat dimuat.
-    // Crawler WhatsApp umumnya membaca metadata Open Graph tanpa menjalankan JavaScript.
+    // Teruskan nama tamu dari link preview ke undangan asli.
+    // Contoh: ?to=Feri+Irawan
+    const params = new URLSearchParams(window.location.search);
+    const guestName = params.get("to");
+    const invitationUrl = new URL("https://larerigen.com/tata-feri/");
+
+    if (guestName && guestName.trim()) {
+      invitationUrl.searchParams.set("to", guestName.trim());
+    }
+
+    // Crawler WhatsApp membaca metadata Open Graph; pengunjung diarahkan ke undangan asli.
     setTimeout(function () {
-      window.location.replace("https://larerigen.com/tata-feri/");
+      window.location.replace(invitationUrl.toString());
     }, 1800);
   </script>
 </body>
