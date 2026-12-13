@@ -28,8 +28,26 @@
   <main>
     <img src="foto-prewedding.jpg" alt="Foto prewedding Tata dan Feri">
     <h1>The Wedding of Tata &amp; Feri</h1>
-    <p>Silakan buka undangan pernikahan kami.</p>
-    <a href="https://larerigen.com/tata-feri/">Buka Undangan</a>
+    <p id="guest-name">Silakan buka undangan pernikahan kami.</p>
+
+<a id="invite-link" href="https://larerigen.com/tata-feri/">
+  Buka Undangan
+</a>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const guest = params.get('to');
+
+if (guest) {
+  document.getElementById('guest-name').textContent =
+    'Kepada Yth. ' + guest;
+
+  const link = new URL('https://larerigen.com/tata-feri/');
+  link.searchParams.set('to', guest);
+
+  document.getElementById('invite-link').href = link.toString();
+}
+</script>
   </main>
   <script>
     // Teruskan nama tamu dari link preview ke undangan asli.
